@@ -1,4 +1,4 @@
-# Os 10 Mandamentos — Flashcards Infantis
+# Guiando no Caminho
 
 Landing page de vendas em React + Vite + TypeScript + Tailwind CSS para o kit digital **"Os 10 Mandamentos — Flashcards Infantis"**, focado em pais, educadores e professores de ministério infantil.
 

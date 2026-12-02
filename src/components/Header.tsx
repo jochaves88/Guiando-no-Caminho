@@ -11,9 +11,11 @@ export function Header() {
           </span>
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-stone-900">
-              Os 10 Mandamentos
+              {OFFER_CONFIG.brandName}
             </span>
-            <span className="block text-xs text-stone-500">Flashcards Infantis</span>
+            <span className="block text-xs text-stone-500">
+              Os 10 Mandamentos • Flashcards
+            </span>
           </div>
         </a>
 
