@@ -8,14 +8,14 @@ Coloque as imagens dos flashcards dentro da pasta:
 
 ```text
 public/images/
-├── capa.jpg
-├── 1.jpg
-├── 2.jpg
+├── Capa.jpeg
+├── 1.jpeg
+├── 2.jpeg
 ├── ...
-└── 10.jpg
+└── 10.jpeg
 ```
 
-Enquanto os arquivos `.jpg` ainda não estiverem presentes em `public/images/`, a página exibe automaticamente cartões ilustrados de fallback mantendo o layout íntegro.
+Enquanto os arquivos `.jpeg` ainda não estiverem presentes em `public/images/`, a página exibe automaticamente cartões ilustrados de fallback mantendo o layout íntegro.
 
 ## Como editar preço, textos e link da Kiwify
 

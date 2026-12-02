@@ -4,7 +4,7 @@ import { COMMANDMENTS, COVER_IMAGE_PATH } from '../data/commandments'
 import { FlashcardVisual } from './FlashcardVisual'
 
 export function Hero() {
-  const previewCards = COMMANDMENTS.slice(0, 3)
+  const previewCards = COMMANDMENTS.slice(0, 2)
 
   return (
     <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
@@ -67,7 +67,7 @@ export function Hero() {
             </div>
 
             <div className="grid grid-cols-12 items-center gap-3 sm:gap-4">
-              <div className="col-span-7">
+              <div className="col-span-8">
                 <FlashcardVisual
                   src={COVER_IMAGE_PATH}
                   alt="Capa do kit Os 10 Mandamentos — Flashcards Infantis"
@@ -76,11 +76,11 @@ export function Hero() {
                   reference="Êxodo 20"
                   accent="amber"
                   isCover
-                  className="aspect-[3/4] shadow-md"
+                  className="aspect-[1131/1600] shadow-md"
                 />
               </div>
 
-              <div className="col-span-5 flex flex-col gap-3">
+              <div className="col-span-4 flex flex-col gap-3">
                 {previewCards.map((card) => (
                   <a
                     key={card.number}
@@ -95,7 +95,7 @@ export function Hero() {
                       reference={card.reference}
                       cardNumber={card.number}
                       accent={card.accent}
-                      className="aspect-[4/3] transition group-hover:border-amber-300"
+                      className="aspect-[1131/1600] transition group-hover:border-amber-300"
                     />
                   </a>
                 ))}

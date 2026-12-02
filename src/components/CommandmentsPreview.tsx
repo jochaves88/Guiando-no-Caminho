@@ -68,7 +68,7 @@ export function CommandmentsPreview() {
               reference={activeCard.reference}
               cardNumber={activeCard.number}
               accent={activeCard.accent}
-              className="mx-auto aspect-[3/4] max-w-xs"
+              className="mx-auto aspect-[1131/1600] max-w-xs"
             />
 
             <div className="mt-6 rounded-2xl border border-stone-200/80 bg-[#FAF8F5] p-4">
