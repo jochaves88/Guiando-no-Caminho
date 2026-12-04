@@ -10,40 +10,30 @@ export function FaqSection() {
   }
 
   return (
-    <section id="faq" className="border-t border-stone-200/80 bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="text-center">
-          <span className="inline-flex rounded-full border border-stone-200/80 bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-stone-700">
-            Dúvidas frequentes
-          </span>
-          <h2 className="mt-4 text-2xl font-extrabold text-stone-900 sm:text-3xl">
-            Perguntas rápidas antes de garantir o seu kit
-          </h2>
-        </div>
+    <section id="faq" className="border-t border-stone-200/80 bg-[#FBF9F5] py-20 sm:py-24">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <h2 className="text-section-heading font-bold text-stone-900">
+          Dúvidas frequentes
+        </h2>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-10 divide-y divide-stone-200/80 border-y border-stone-200/80">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index
             const panelId = `faq-panel-${index}`
 
             return (
-              <div
-                key={item.question}
-                className="rounded-2xl border border-stone-200/80 bg-[#FAF8F5]/60 transition hover:bg-white"
-              >
+              <div key={item.question}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="text-sm font-bold text-stone-900 sm:text-base">
-                    {item.question}
-                  </span>
+                  <span className="text-base font-bold text-stone-900">{item.question}</span>
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-stone-500 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-amber-700' : ''
+                      isOpen ? 'rotate-180 text-amber-800' : ''
                     }`}
                   />
                 </button>
@@ -51,7 +41,7 @@ export function FaqSection() {
                 {isOpen && (
                   <div
                     id={panelId}
-                    className="border-t border-stone-200/70 px-5 pt-3 pb-4 text-sm leading-relaxed text-stone-600 sm:px-6"
+                    className="max-w-[62ch] pb-5 text-base leading-relaxed text-stone-600"
                   >
                     {item.answer}
                   </div>

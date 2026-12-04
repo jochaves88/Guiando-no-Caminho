@@ -3,22 +3,54 @@
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-serif: 'Fraunces', Georgia, serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    --bg-page: #fbf9f5;
+    --bg-surface: #ffffff;
+    --text-primary: #1c1917;
+    --text-muted: #57534e;
+    --text-heading: clamp(1.75rem, 2.8vw, 2.35rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #faf8f5;
-    color: #1c1917;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: var(--text-body);
+    line-height: 1.6;
   }
 
   h1,
-  h2,
-  h3 {
-    letter-spacing: -0.02em;
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 .font-display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+}
+
+.text-section-heading {
+  font-size: var(--text-heading);
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

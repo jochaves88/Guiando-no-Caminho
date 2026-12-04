@@ -2,23 +2,21 @@ import { OFFER_CONFIG } from '../config/offer'
 
 export function Footer() {
   return (
-    <footer className="border-t border-stone-200/80 bg-[#FAF8F5] py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-stone-500 sm:flex-row sm:px-6 sm:text-left">
+    <footer className="border-t border-stone-200/80 bg-white py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-sm text-stone-600 sm:flex-row sm:items-center sm:px-8">
         <div>
-          <p className="font-semibold text-stone-800">
-            {OFFER_CONFIG.brandName} — {OFFER_CONFIG.productName}
-          </p>
-          <p className="mt-0.5">Material digital em PDF para uso familiar, escolar e ministerial.</p>
+          <p className="font-display font-bold text-stone-900">{OFFER_CONFIG.brandName}</p>
+          <p className="mt-0.5">Os 10 Mandamentos em Flashcards Infantis (PDF A6 e A5).</p>
         </div>
 
-        <div className="flex items-center gap-5">
-          <a href="#para-quem" className="transition hover:text-stone-800">
+        <div className="flex items-center gap-6">
+          <a href="#amostra" className="transition-colors duration-150 hover:text-stone-950">
+            Amostra do kit
+          </a>
+          <a href="#beneficios" className="transition-colors duration-150 hover:text-stone-950">
             Para quem é
           </a>
-          <a href="#previa" className="transition hover:text-stone-800">
-            Prévia
-          </a>
-          <a href="#oferta" className="transition hover:text-stone-800">
+          <a href="#oferta" className="transition-colors duration-150 hover:text-stone-950">
             Garantir kit
           </a>
         </div>

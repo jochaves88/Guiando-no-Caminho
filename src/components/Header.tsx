@@ -1,42 +1,47 @@
-import { Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { OFFER_CONFIG } from '../config/offer'
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#FAF8F5]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <a href="#" className="group flex items-center gap-2.5 text-left">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200/80 bg-amber-50 text-amber-700 transition group-hover:bg-amber-100">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <div className="leading-tight">
-            <span className="block text-sm font-bold tracking-tight text-stone-900">
-              {OFFER_CONFIG.brandName}
-            </span>
-            <span className="block text-xs text-stone-500">
-              Os 10 Mandamentos • Flashcards
-            </span>
-          </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ease-out ${
+        scrolled
+          ? 'border-b border-stone-200/80 bg-[#FBF9F5]/92 backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a
+          href="#"
+          className="font-display text-lg font-bold tracking-tight text-stone-900 sm:text-xl"
+        >
+          {OFFER_CONFIG.brandName}
         </a>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-stone-600 md:flex">
-          <a href="#para-quem" className="transition hover:text-stone-900">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex">
+          <a href="#amostra" className="transition-colors duration-150 hover:text-stone-950">
+            Amostra do kit
+          </a>
+          <a href="#beneficios" className="transition-colors duration-150 hover:text-stone-950">
             Para quem é
           </a>
-          <a href="#previa" className="transition hover:text-stone-900">
-            Os 10 cartões
-          </a>
-          <a href="#entregaveis" className="transition hover:text-stone-900">
-            O que recebe
-          </a>
-          <a href="#faq" className="transition hover:text-stone-900">
+          <a href="#faq" className="transition-colors duration-150 hover:text-stone-950">
             Dúvidas
           </a>
         </nav>
 
         <a
           href="#oferta"
-          className="inline-flex items-center justify-center rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-stone-800 sm:text-sm"
+          className="inline-flex items-center justify-center rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:bg-stone-800"
         >
           {OFFER_CONFIG.headerCtaLabel}
         </a>
